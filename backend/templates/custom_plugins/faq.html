@@ -1,0 +1,23 @@
+<div class="faq-section mb-4">
+    <h3>{{ instance.title }}</h3>
+    
+    <div class="accordion accordion-flush mt-3" id="faqAccordion-{{ instance.id }}">
+        {% for item in faq_items %}
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="heading-{{ item.id }}">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
+                        data-bs-target="#collapse-{{ item.id }}" aria-expanded="false" 
+                        aria-controls="collapse-{{ item.id }}">
+                    {{ item.question }}
+                </button>
+            </h2>
+            <div id="collapse-{{ item.id }}" class="accordion-collapse collapse" 
+                 aria-labelledby="heading-{{ item.id }}" data-bs-parent="#faqAccordion-{{ instance.id }}">
+                <div class="accordion-body">
+                    {{ item.answer }}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>

@@ -1,0 +1,90 @@
+<div class="contact-form card shadow-sm p-4 mb-4">
+    <h3>{{ instance.title }}</h3>
+    
+    <form id="contactForm-{{ instance.id }}" class="mt-3">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="name-{{ instance.id }}" class="form-label">Name *</label>
+            <input type="text" class="form-control" id="name-{{ instance.id }}" name="name" required>
+        </div>
+        
+        <div class="mb-3">
+            <label for="email-{{ instance.id }}" class="form-label">Email *</label>
+            <input type="email" class="form-control" id="email-{{ instance.id }}" name="email" required>
+        </div>
+        
+        {% if instance.show_phone_field %}
+        <div class="mb-3">
+            <label for="phone-{{ instance.id }}" class="form-label">Phone</label>
+            <input type="tel" class="form-control" id="phone-{{ instance.id }}" name="phone">
+        </div>
+        {% endif %}
+        
+        {% if instance.show_company_field %}
+        <div class="mb-3">
+            <label for="company-{{ instance.id }}" class="form-label">Company</label>
+            <input type="text" class="form-control" id="company-{{ instance.id }}" name="company">
+        </div>
+        {% endif %}
+        
+        <div class="mb-3">
+            <label for="subject-{{ instance.id }}" class="form-label">Subject *</label>
+            <input type="text" class="form-control" id="subject-{{ instance.id }}" name="subject" required>
+        </div>
+        
+        <div class="mb-3">
+            <label for="message-{{ instance.id }}" class="form-label">Message *</label>
+            <textarea class="form-control" id="message-{{ instance.id }}" name="message" rows="5" required></textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Send Message</button>
+    </form>
+    
+    <div id="formMessage-{{ instance.id }}" class="alert mt-3" style="display: none;"></div>
+</div>
+
+<script>
+document.getElementById('contactForm-{{ instance.id }}').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const data = {
+        name: formData.get('name'),
+        email: formData.get('email'),
+        phone: formData.get('phone') || '',
+        company: formData.get('company') || '',
+        subject: formData.get('subject'),
+        message: formData.get('message'),
+        email_to: '{{ instance.email_to }}'
+    };
+    
+    try {
+        const response = await fetch('/api/contact/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data)
+        });
+        
+        const messageDiv = document.getElementById('formMessage-{{ instance.id }}');
+        
+        if (response.ok) {
+            messageDiv.className = 'alert alert-success mt-3';
+            messageDiv.textContent = '{{ instance.success_message }}';
+            messageDiv.style.display = 'block';
+            this.reset();
+        } else {
+            messageDiv.className = 'alert alert-danger mt-3';
+            messageDiv.textContent = 'An error occurred. Please try again.';
+            messageDiv.style.display = 'block';
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        const messageDiv = document.getElementById('formMessage-{{ instance.id }}');
+        messageDiv.className = 'alert alert-danger mt-3';
+        messageDiv.textContent = 'An error occurred. Please try again.';
+        messageDiv.style.display = 'block';
+    }
+});
+</script>

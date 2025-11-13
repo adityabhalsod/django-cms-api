@@ -1,0 +1,26 @@
+<div class="gallery mb-4">
+    <h3>{{ instance.title }}</h3>
+    {% if instance.description %}
+    <p>{{ instance.description }}</p>
+    {% endif %}
+    
+    <div class="row g-3">
+        {% for image in images %}
+        <div class="col-md-4 col-sm-6">
+            <div class="card h-100">
+                <img src="{{ image.image.url }}" class="card-img-top" alt="{{ image.title }}" style="height: 250px; object-fit: cover;">
+                {% if image.title or image.description %}
+                <div class="card-body">
+                    {% if image.title %}
+                    <h5 class="card-title">{{ image.title }}</h5>
+                    {% endif %}
+                    {% if image.description %}
+                    <p class="card-text">{{ image.description }}</p>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>

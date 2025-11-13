@@ -1,0 +1,27 @@
+# Docker
+*.pyc
+__pycache__/
+.Python
+*.swp
+.DS_Store
+
+# Environment
+.env
+
+# Database
+db.sqlite3
+postgres_data/
+
+# Django
+/backend/static/
+/backend/media/
+
+# React
+/frontend/node_modules/
+/frontend/build/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo

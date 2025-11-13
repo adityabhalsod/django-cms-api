@@ -1,0 +1,35 @@
+<div class="social-feed mb-4">
+    <h3>{{ instance.title }}</h3>
+    
+    <div class="feed-items mt-3">
+        {% for item in feed_items %}
+        <div class="feed-item card mb-3">
+            <div class="card-body">
+                {% if item.type == 'comment' %}
+                <div class="d-flex align-items-start">
+                    <div class="flex-grow-1">
+                        <h6 class="mb-1">
+                            <strong>{{ item.data.user.username }}</strong> commented
+                        </h6>
+                        <p class="mb-1">{{ item.data.text }}</p>
+                        <small class="text-muted">{{ item.data.created_at|timesince }} ago</small>
+                    </div>
+                </div>
+                {% elif item.type == 'like' %}
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h6 class="mb-1">
+                            <strong>{{ item.data.user.username }}</strong> liked something
+                        </h6>
+                        <small class="text-muted">{{ item.data.created_at|timesince }} ago</small>
+                    </div>
+                    <span class="text-danger fs-4">❤️</span>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">No activity yet.</p>
+        {% endfor %}
+    </div>
+</div>

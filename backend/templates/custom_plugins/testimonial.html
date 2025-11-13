@@ -1,0 +1,27 @@
+<div class="testimonial card shadow-sm p-4 mb-4">
+    <div class="d-flex align-items-center mb-3">
+        {% if instance.author_image %}
+        <img src="{{ instance.author_image.url }}" alt="{{ instance.author_name }}" class="rounded-circle me-3" style="width: 60px; height: 60px; object-fit: cover;">
+        {% endif %}
+        <div>
+            <h5 class="mb-0">{{ instance.author_name }}</h5>
+            {% if instance.author_title %}
+            <small class="text-muted">{{ instance.author_title }}</small>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="testimonial-text mb-3">
+        <p class="fst-italic">"{{ instance.testimonial_text }}"</p>
+    </div>
+    
+    <div class="rating">
+        {% for i in "12345" %}
+            {% if forloop.counter <= instance.rating %}
+            <span class="text-warning">★</span>
+            {% else %}
+            <span class="text-muted">☆</span>
+            {% endif %}
+        {% endfor %}
+    </div>
+</div>
