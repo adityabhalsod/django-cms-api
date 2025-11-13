@@ -253,31 +253,3 @@ For production deployment:
 3. Commit your changes
 4. Push to the branch
 5. Create a Pull Request
-
-## 📄 License
-
-This project is open source and available under the MIT License.
-
-## 🤝 Support
-
-For issues and questions:
-- Open an issue on GitHub
-- Check the Django CMS documentation: https://docs.django-cms.org/
-- Django REST Framework docs: https://www.django-rest-framework.org/
-
-## ✨ Future Enhancements
-
-- [ ] Real-time notifications using WebSockets
-- [ ] User profiles with avatars
-- [ ] Content moderation tools
-- [ ] Analytics dashboard
-- [ ] Multi-language support
-- [ ] Social media integration
-- [ ] Email notifications
-- [ ] Advanced search functionality
-- [ ] Content versioning
-- [ ] Mobile app with React Native
-
----
-
-**Built with ❤️ using Django, React, and Docker**
